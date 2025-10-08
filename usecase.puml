@@ -1,0 +1,52 @@
+@startuml usecase
+
+left to right direction
+
+actor Player
+
+rectangle "Maze Game" {
+  usecase "Start Game" as StartGame
+  usecase "Move to Room" as MoveToRoom
+  usecase "Encounter Event" as EncounterEvent
+  usecase "Get Key" as GetKey
+  usecase "Open Door" as OpenDoor
+  usecase "Close Door" as CloseDoor
+  usecase "Pause Game" as PauseGame
+  usecase "Resume Game" as ResumeGame
+  usecase "End Game" as EndGame
+}
+
+'Player Interactions
+Player --> StartGame
+Player --> MoveToRoom
+Player --> EncounterEvent
+Player --> GetKey
+Player --> OpenDoor
+Player --> CloseDoor
+Player --> PauseGame
+Player --> ResumeGame
+Player --> EndGame
+
+'Internal Relationships
+MoveToRoom .> EncounterEvent : <<extend>>
+EncounterEvent .> GetKey : <<extend>>
+OpenDoor .> GetKey : <<include>>
+OpenDoor .> MoveToRoom : <<include>>
+ResumeGame .> PauseGame : <<extend>>
+
+note right of EncounterEvent
+  When entering a room, the player may trigger
+  an event, such as finding a key or facing a boss.
+end note
+
+note right of EndGame
+  The game ends when the timer expires
+  or the player escapes the maze.
+end note
+
+note right of OpenDoor
+  Opening a door requires the key to have been obtained
+  and leads to the next room.
+end note
+
+@enduml
