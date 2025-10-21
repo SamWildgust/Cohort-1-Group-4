@@ -1,0 +1,21 @@
+@startuml components
+
+title UML Component Diagram - Maze Game - Initial
+
+'Components for maze game
+[User Interface]
+[Main Menu Screen]
+[Game Logic]
+[Maze]
+[Timer]
+
+[Main Menu Screen] --> [Game Logic] : start game 
+
+[Game Logic] --> [User Interface] : game updates, feedback
+[Game Logic] --> [Main Menu Screen] : return on loss
+[Game Logic] --> [Maze] : controls movement
+[Game Logic] <-- [Timer] : pause and resume game
+
+[User Interface] --> [Maze] : displays maze
+
+@enduml

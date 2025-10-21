@@ -1,0 +1,59 @@
+@startuml classes_2
+
+title UML Class Diagram - Maze Game - Initial Implementation - Week 4
+class Player {
+    - sprite: Sprite
+    - rect: Rectangle
+    + Player(texture: Texture, startX: Float, startY: Float)
+    + update(delta: Float, worldWidth: Float, worldHeight: Float)
+    + movement(delta: Float)
+    + boundaries(width: Float, height: Float)
+}
+
+
+class Door {
+    - sprite: Sprite
+    - rect: Rectangle
+    + Door(texture: Texture, startX: Float, startY: Float)
+}
+
+'both screens should inherit from a screen interface
+class FirstScreen {
+    - game: Game
+    - viewport: ViewPort
+    - spriteBatch: SpriteBatch
+    - playerTexture: Texture
+    - playerSprite: Player
+    - doorTexture: Texture
+    - doorSprite: Door
+    + FirstScreen(game: Game)
+    + show()
+    + render(delta: Float)
+    + resize(width: Int, height: Int)
+    + pause()
+    + resume()
+    + hide()
+    + dispose()
+}
+
+class SecondScreen {
+    - game: Game
+    - viewport: ViewPort
+    - spriteBatch: SpriteBatch
+    - playerTexture: Texture
+    - playerSprite: Player
+    - doorTexture: Texture
+    - doorSprite: Door
+    + SecondScreen(game: Game)
+    + show()
+    + render(delta: Float)
+    + resize(width: Int, height: Int)
+    + pause()
+    + resume()
+    + hide()
+    + dispose()
+}
+
+'Relationships
+
+@enduml
