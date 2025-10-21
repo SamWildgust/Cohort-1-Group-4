@@ -1,0 +1,91 @@
+@startuml
+
+class Player {
+
+  +Sprite Sprite
+  Rectangle rect
+  
+  +Player(Texture:texture, float:startX, float:startY)
+  +update(float:delta, float:worldWidth, float:worldHeight)
+  -movement(float:delta)
+  -boundaries(float:width, float:height)
+
+}
+
+class Main {
+
+  create()
+
+}
+
+class Door {
+
+  +Sprite Sprite
+  Rectangle rect
+  
+  +Door(Texture:texture, float:startX, float:startY)
+
+}
+
+class FirstScreen {
+  
+  Game game 
+  SpriteBatch spriteBatch
+  FitViewport viewPort
+  
+  Texture playerTexture
+  Sprite playerSprite 
+  
+  Texture doorTexture
+  Sprite doorSprite
+  
+  +FirstScreen(Game:game)
+  +show() 
+  +render(float:delta)
+  +resize(int:width, int:height)
+  +pause()
+  +resume()
+  +hide()
+  +dispose()
+}
+
+class SecondScreen {
+  
+  Game game 
+  SpriteBatch spriteBatch
+  FitViewport viewPort
+  
+  Texture playerTexture
+  Sprite playerSprite 
+  
+  Texture doorTexture
+  Sprite doorSprite
+  
+  +SecondScreen(Game:game)
+  +show() 
+  +render(float:delta)
+  +resize(int:width, int:height)
+  +pause()
+  +resume()
+  +hide()
+  +dispose()
+}
+
+class Game {
+}
+
+Interface Screen { 
+
+}
+
+Main --|> Game
+FirstScreen ..|> Screen
+SecondScreen ..|> Screen
+
+FirstScreen --> Player
+FirstScreen --> Door
+Secondscreen --> Player
+SecondScreen --> Door
+
+
+@enduml
