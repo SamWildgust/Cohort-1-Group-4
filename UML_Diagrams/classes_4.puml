@@ -1,0 +1,111 @@
+@startuml UML Class Diagram - Maze Game - Initial Implementation - Week 5
+
+class Player {
+
+  +Sprite Sprite
+  Rectangle rect
+  boolean canMove
+  
+  +Player(Texture:texture, float:startX, float:startY)
+  +update(float:delta, float:worldWidth, float:worldHeight)
+  -movement(float:delta)
+  -boundaries(float:width, float:height)
+
+}
+
+class Main {
+
+  create()
+
+}
+
+class Door {
+
+  +Sprite Sprite
+  Rectangle rect
+  boolean Closed
+  
+  +Door(Texture:texture, float:startX, float:startY)
+
+}
+
+class FirstScreen {
+  
+  Game game 
+  SpriteBatch spriteBatch
+  ViewPort viewport
+  
+  Texture playerTexture
+  Sprite playerSprite 
+  
+  Texture doorTexture
+  Sprite doorSprite
+
+  GameTimer gameTimer
+  BitmapFont f
+  
+  +FirstScreen(Game:game)
+  +show() 
+  +render(float:delta)
+  +resize(int:width, int:height)
+  +pause()
+  +resume()
+  +hide()
+  +dispose()
+}
+
+class SecondScreen {
+  
+  Game game 
+  SpriteBatch spriteBatch
+  ViewPort viewport
+  
+  Texture playerTexture
+  Sprite playerSprite 
+  
+  Texture doorTexture
+  Sprite doorSprite
+
+  GameTimer gameTimer
+  BitmapFont f
+  
+  +SecondScreen(Game:game)
+  +show() 
+  +render(float:delta)
+  +resize(int:width, int:height)
+  +pause()
+  +resume()
+  +hide()
+  +dispose()
+}
+
+class GameTimer {
+    float remainingTime
+    boolean gameEnded
+    boolean gamePaused
+}
+
+class Score{
+    int currentScore
+}
+
+class Key{
+    Sprite sprite
+    Rectangle rect
+    float xCoord
+    float yCoord
+
+    +Key(Texture:texture, float:xCoord, float:yCoord)
+}
+
+'relationships need to be finished here once implementation is completed
+Main --|> Game
+
+FirstScreen --> Player
+FirstScreen --> Door
+
+SecondScreen --> Player
+SecondScreen --> Door
+
+
+@enduml
