@@ -1,0 +1,26 @@
+@startuml
+title UML Component Diagram - Maze Game
+
+[Main Menu Screen] --> [Game Logic] : start game
+[Game Logic] --> [Main Menu Screen] : return on loss
+
+[Game Logic] --> [Maze] : controls player movement\nrenders screen
+[Maze] --> [Game Logic] : player position\ncollision info
+
+[Game Logic] --> [Events] : checks for triggers
+[Events] --> [Game Logic] : applies event effects
+
+[Game Logic] --> [Timer] : start/pause/resume game
+[Timer] --> [Game Logic] : updates current game time
+
+[Game Logic] --> [UI] : game updates, feedback
+[UI] --> [Game Logic] : user inputs (pause, resume)
+
+[UI] --> [Timer] : display timer
+[UI] --> [Maze] : display maze
+
+[Game Logic] ..> [libGDX] : uses core classes
+[UI] ..> [libGDX] : uses rendering and input modules
+[Maze] ..> [libGDX] : uses libraries
+
+@enduml
