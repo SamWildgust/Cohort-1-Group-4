@@ -10,13 +10,24 @@ public class Door {
     public Sprite sprite;
     Rectangle rect;
 
+    /**
+     * Constructor for the door
+     * @param texture - Texture from the Screen
+     * @param xPos - Static X position
+     * @param yPos - Static Y position
+     */
     // Instantiates the door so it can be used in different scripts
-    public Door(Texture texture, float startX, float startY) {
+    public Door(Texture texture, float xPos, float yPos) {
+
+        // Instantiate the door sprite information
         sprite = new Sprite(texture);
         sprite.setSize(3,3);
-        sprite.setPosition(startX,startY);
-        // (I WAS HAVING ISSUES WITH THE DOOR AND PLAYER HITBOXES AND THIS WAS THE ONLY WAY FOR IT TO WORK, PLS FIND WAY TO FIX?)
-        rect = new Rectangle(startX+1.3f, startY+1, 3, 1.2f);
+        sprite.setPosition(xPos,yPos);
+
+        // Setting the hitbox so when the player walks into it has some functionality (opens) this is not equal
+        // to its actual coordinates, had issues with that
+        rect = new Rectangle(xPos+1.3f, yPos+1, 3, 1.2f);
+
     }
 
 }

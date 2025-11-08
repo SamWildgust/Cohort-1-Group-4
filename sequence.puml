@@ -1,0 +1,44 @@
+@startuml sequence
+actor User
+
+participant "System" as System
+participant "Database" as Database
+
+User -> System : Initiate Game
+activate System
+System -> Database : Load Maze Data
+activate Database
+Database --> System : Return Maze Data
+deactivate Database
+System -> User : Display Maze
+
+loop Each Move
+    User -> System : Move Character
+    System -> System : Check Collision/Event
+
+    alt Event Triggered
+        System -> User : Show Event (Hidden/Boss)
+
+    end
+
+    System -> System : Update Timer
+
+    alt Timer = 0
+        System -> User : Lose Game
+        deactivate System
+
+    else Else if User at Exit and Timer > 0
+        System -> User : Win Game
+        deactivate System
+
+    end
+end
+
+alt User Exits Early
+    User -> System : Exit Game
+    System -> User : Lose Game
+    deactivate System
+
+end
+
+@enduml

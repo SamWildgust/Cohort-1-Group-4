@@ -1,4 +1,15 @@
-.gitkeep
+ClosedDoor.png
+SIGN.png
+background.png
+background2.png
+bar.png
+blue.png
+bullet.png
 longboi.png
+path.png
 player.png
+satchel-20251107-165825.piskel
+satchel.png
+tempKey.png
 tempdoor.png
+tree.png
