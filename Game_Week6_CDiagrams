@@ -1,0 +1,213 @@
+@startuml
+
+class Player {
+
+  -Game game
+  +Sprite Sprite
+  Rectangle rect
+  
+  +boolean canMove
+  +float health 
+  float damageDelay
+  
+  +Player(Texture:texture, float:startX, float:startY)
+  +update(float:delta, float:worldWidth, float:worldHeight)
+  -movement(float:delta)
+  -boundaries(float:width, float:height)
+  +hit() 
+
+}
+
+class Main {
+
+  create()
+
+}
+
+class Door {
+
+  +Sprite Sprite
+  Rectangle rect
+  
+  +Door(Texture:texture, float:startX, float:startY)
+
+}
+
+class FirstScreen {
+  
+  Game game 
+  SpriteBatch spriteBatch
+  FitViewport viewPort
+  OrthographicCamera gamera 
+  
+  Texture playerTexture
+  Sprite playerSprite 
+  
+  Texture doorTexture
+  Sprite doorSprite
+  
+  Texture keyTexture
+  Sprite keySprite
+  
+  Texture backgroundTexture 
+  
+  GameTimer gameTimer 
+  BitmapFont f
+  
+  Score playerScore
+  
+  +FirstScreen(Game:game, GameTimer gameTimer)
+  +show() 
+  +render(float:delta)
+  +resize(int:width, int:height)
+  +pause()
+  +resume()
+  +hide()
+  +dispose()
+}
+
+class SecondScreen {
+  
+  Game game 
+  GameTimer gameTimer 
+  +boolean GameWon
+  ShapeRenderer healthBar
+  
+  SpriteBatch spriteBatch
+  FitViewport viewPort
+  
+  Array<Tree> trees 
+  Texture treeTexture
+  
+  OrthographicCamera hudCamera
+  OrthographicCamera camera
+  
+  Texture playerTexture
+  Sprite playerSprite 
+  
+  Texture longboiTexture 
+  Sprite longboiSprite
+  
+  Texture bagTexture 
+  Powerup DuckFood
+  
+  Texture signTexture
+  Sprite signSprite 
+  
+  Texture finishPathTexture 
+  FinishPath finishPathSprite 
+  
+  Texture duckSeedTexture 
+  Array<Bullet> bullets 
+  +float numofFoods
+  
+  BitmapFont f 
+  BitmapFont w 
+  
+  Texture skyTexture
+  Sprite skySprite 
+  
+  Texture floorTexture 
+  Sprite floorSprite
+  
+  +SecondScreen(Game:game, GameTimer:gameTimer)
+  +show() 
+  +render(float:delta)
+  +resize(int:width, int:height)
+  +pause()
+  +resume()
+  +hide()
+  +dispose()
+}
+
+class Game {
+}
+
+Interface Screen { 
+
+}
+
+class Score {
+
+}
+
+class Bullet {
+  +Sprite sprite 
+  Rectangle rect 
+  + Vector2 direction
+  +float speed
+  +boolean targetHit
+  
+  +Bullet(Texture:texture, float:startx, floatx:starty)
+  
+  +update(float:delta)
+}
+
+class Tree {
+  +Sprite sprite 
+  Rectangle rect 
+  
+  +Tree(Texture:texture, float:x, float:y)
+
+class FinishPath {
+  +Sprite sprite
+  Rectangle rect 
+  
+  +FinishPath(Texture:texture)
+}
+  
+class GameTimer  {
+  +float remainingTime
+  +boolean gameEnded
+  +boolean gamePaused
+}
+
+class Key {
+  +Sprite sprite
+  +Rectangle rect 
+  +boolean collected 
+  
+  +Key(Texture:texture, float:xPos, float:yPos
+}
+
+class longboi {
+  +Sprite sprite 
+  +Rectangle rect 
+  +float speed 
+  +boolean canMove; 
+  +float stunTimer; 
+  
+  +longboi(Texture:texture)
+  
+  +update(float:playerX, float:playerY)
+  
+  +stun()
+}
+
+class Powerup {
+  +Sprite sprite 
+  Rectangle rect 
+  +boolean collected
+  
+  +Powerup(Texture:texture) 
+  
+}
+
+FirstScreen *-- Key
+FirstScreen *-- Door
+FirstScreen *-- GameTimer 
+
+SecondScreen *-- Player
+SecondScreen *-- Bullet 
+SecondScreen *-- longboi 
+SecondScreen *-- Tree 
+SecondScreen *-- Powerup 
+SecondScreen *-- GameTimer
+
+Main *-- Game
+FirstScreen ..|> Screen
+SecondScreen ..|> Screen
+
+
+
+@enduml
