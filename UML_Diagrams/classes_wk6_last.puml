@@ -1,0 +1,218 @@
+@startuml UML Class Diagram - Maze Game - Initial Implementation - Week 5
+
+class Player {
+
+  +Sprite Sprite
+  Rectangle rect
+  boolean canMove
+  Game game
+  float health
+  float damageDelay
+  
+  +Player(Texture:texture, float:startX, float:startY)
+  -update(float:delta, float:worldWidth, float:worldHeight)
+  -movement(float:delta)
+  -boundaries(float:width, float:height)
+  -hit()
+
+}
+
+class Main {
+
+  create()
+
+}
+
+class Door {
+
+  +Sprite Sprite
+  Rectangle rect
+  boolean Closed
+  
+  +Door(Texture:texture, float:startX, float:startY)
+
+}
+
+class FirstScreen {
+  
+  Game game 
+  SpriteBatch spriteBatch
+  ViewPort viewport
+  OrthograohicCamera camera
+  
+  Texture playerTexture
+  Sprite playerSprite 
+  
+  Texture doorTexture
+  Sprite doorSprite
+
+  Texture keyTexture
+  Sprite keySprite
+
+  Texture backgroundTexture
+
+  GameTimer gameTimer
+  BitmapFont f
+
+  EventCounter eventCounter
+
+  Score playerScore
+
+  Bool fullscreen
+  
+  +FirstScreen(Game:game)
+  +show() 
+  +render(float:delta)
+  +resize(int:width, int:height)
+  +pause()
+  +resume()
+  +hide()
+  +dispose()
+}
+
+class SecondScreen {
+  
+  Game game 
+  SpriteBatch spriteBatch
+  ViewPort viewport
+
+  Bool gameWon
+
+  ShapeRenderer healthBar
+
+  FitViewport ViewPort
+  spriteBatch spriteBatch
+
+  Array trees
+  Texture treeTexture
+
+  OrthograohicCamera hudCamera
+  OrthograohicCamera camera
+  
+  Texture playerTexture
+  Sprite playerSprite 
+
+  Texture longboiTexture
+  Sprite longboiSprite
+
+  Texture bagTexture
+  Powerup duckFood
+
+  Texture signTexture
+  Sprite signSprite
+
+  Texture finishPathTexture
+  FinishPath finishPathSprite
+
+  Texture duckSeedTexture
+  Array bullets
+  float numOfFood
+  
+  Texture doorTexture
+  Sprite doorSprite
+
+  GameTimer gameTimer
+  BitmapFont f
+  BitmapFont w
+
+  Texture skyTexture
+  Sprite skySprite
+
+  Texture floorTexture
+  Sprite floorSprite
+
+  bool fullscreen
+  
+  +SecondScreen(Game:game)
+  +show() 
+  +render(float:delta)
+  +resize(int:width, int:height)
+  +pause()
+  +resume()
+  +hide()
+  +dispose()
+}
+
+class GameTimer {
+    float remainingTime
+    boolean gameEnded
+    boolean gamePaused
+}
+
+class Score{
+    int currentScore
+}
+
+class Key{
+    Sprite sprite
+    Rectangle rect
+    Bool collected
+
+    +Key(Texture:texture, float:xPos, float:yPos)
+}
+
+class longboi{
+    Sprite sprite
+    Rectangle rect
+    float speed
+    bool canMove
+    float stunTimer
+
+    +longboi(Texture:texture, float:xPos, float:yPos)
+    -update(float playerX, float playerY)
+    -stun()
+    -pauseStun()
+    -resumeStun()
+}
+
+class FinishPath{
+    Sprite sprite
+    Rectangle rect
+
+    +FinishPath(Texture:texture)
+}
+
+class Bullet{
+    Sprite sprite
+    Rectangle rect
+    float speed
+    vector2 direction
+    float speed
+    bool targetHit
+
+    +Bullet(Texture:texture, float:startX, float:startY, float targetX, float targetY)
+    -update()
+}
+
+class PowerUp{
+    Sprite sprite
+    Rectangle rect
+    Bool collected
+
+    +Powerup(Texture:texture, float:xPos, float:yPos)
+}
+
+class Tree{
+    Sprite sprite
+    Rectangle rect
+
+    +Tree(Texture:texture, float:xPos, float:yPos)
+}
+
+class EventCounter{
+    float hiddenNum
+    float PositiveNum
+    float NegativeNum
+}
+
+'relationships need to be finished here once implementation is completed
+Main --|> Game
+
+FirstScreen --> Player
+FirstScreen --> Door
+
+SecondScreen --> Player
+SecondScreen --> Door
+
+
+@enduml
